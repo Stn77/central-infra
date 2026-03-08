@@ -16,6 +16,11 @@ services:
     networks:
       - shared-network
     restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 128M
 
   # Otomatisasi SSL Let's Encrypt (HTTPS)
   acme-companion:
@@ -44,6 +49,11 @@ services:
     networks:
       - shared-network
     restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 512M
 
 volumes:
   certs:

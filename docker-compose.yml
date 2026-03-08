@@ -43,7 +43,7 @@ services:
     image: mysql:8.0
     container_name: shared-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: password_root_db_kamu
+      MYSQL_ROOT_PASSWORD: 
     volumes:
       - mysql-data:/var/lib/mysql
     networks:

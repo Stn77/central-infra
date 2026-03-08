@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # Nginx Reverse Proxy (Otomatis mendeteksi container baru)
+  nginx-proxy:
+    image: nginxproxy/nginx-proxy
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - certs:/etc/nginx/certs
+      - vhost:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+    networks:
+      - shared-network
+    restart: always
+
+  # Otomatisasi SSL Let's Encrypt (HTTPS)
+  acme-companion:
+    image: nginxproxy/acme-companion
+    container_name: nginx-acme
+    volumes_from:
+      - nginx-proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - acme:/etc/acme.sh
+    environment:
+      # Ganti dengan email aktif kamu untuk notifikasi SSL
+      - DEFAULT_EMAIL=admin@domainkamu.com 
+    networks:
+      - shared-network
+    restart: always
+
+  # Shared Database (Satu DB server untuk semua project)
+  mysql:
+    image: mysql:8.0
+    container_name: shared-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password_root_db_kamu
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - shared-network
+    restart: always
+
+volumes:
+  certs:
+  vhost:
+  html:
+  acme:
+  mysql-data:
+
+networks:
+  shared-network:
+    external: true

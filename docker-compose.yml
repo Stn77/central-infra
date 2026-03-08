@@ -49,6 +49,8 @@ services:
     networks:
       - shared-network
     restart: always
+    ports:
+      - 33666:3306
     deploy:
       resources:
         limits:
